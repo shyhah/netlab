@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "name": "sw-penang-001",
+      "site": "penang",
+      "model": "C9200L-24T",
+      "mgmt_ip": "10.40.202.1",
+      "os_version": "17.5.3"
+    },
+    {
+      "name": "sw-penang-002",
+      "site": "penang",
+      "model": "N9K-C93180YC",
+      "mgmt_ip": "10.40.202.2",
+      "os_version": "17.4.3"
+    },
+    {
+      "name": "sw-penang-003",
+      "site": "penang",
+      "model": "C9200L-24T",
+      "mgmt_ip": "10.40.202.3",
+      "os_version": "17.7.2"
+    },
+    {
+      "name": "sw-penang-004",
+      "site": "penang",
+      "model": "C9300-48P",
+      "mgmt_ip": "10.40.202.4",
+      "os_version": "17.5.5"
+    },
+    {
+      "name": "sw-penang-005",
+      "site": "penang",
+      "model": "C9200L-24T",
+      "mgmt_ip": "10.40.202.5",
+      "os_version": "17.10.4"
+    }
+  ],
+  "next": "http://api:8000/api/v1/devices?limit=5&cursor=c3ctcGVuYW5nLTAwNQ&site=penang"
+}
