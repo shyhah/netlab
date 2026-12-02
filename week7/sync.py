@@ -29,7 +29,7 @@ import requests
 import yaml
 
 API = os.environ.get("LAB_API_URL", "http://api:8000").rstrip("/")
-MAX_FAILURES = 8  # 503s or lost responses in a row for one request before giving up
+MAX_FAILURES = 15  # 503s or lost responses in a row for one request before sync.py gives up
 
 
 class Client:
