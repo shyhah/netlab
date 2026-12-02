@@ -1,0 +1,9 @@
+Reading http://api:8000 ...
+  7 VLANs and 5 ACL entries on the API now
+Plan: 0 change(s)
+  nothing to do: the API already matches the intent
+Checking ...
+MATCH: the API holds 7 VLANs and 5 ACL entries, as intended.
+Write requests sent: 0
+--- audit after the second run ---
+writes: 12

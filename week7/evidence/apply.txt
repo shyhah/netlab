@@ -1,0 +1,251 @@
+{
+  "lose_responses": 0.3,
+  "errors_503": 0.2
+}
+Reading http://api:8000 ...
+    503: unavailable - retry 1 in 0.9s
+  4 VLANs and 0 ACL entries on the API now
+Plan: 12 change(s)
+  rename VLAN 10 users -> VLAN10
+  rename VLAN 20 servers -> VLAN20
+  create VLAN 30 VLAN30
+  create VLAN 40 VLAN40
+  create VLAN 50 VLAN50
+  create VLAN 60 VLAN60
+  delete VLAN 99 old-guest
+  add ACL entry: deny 10.40.30.0/24 -> 10.40.20.0/24 any (vlan30-no-vlan20)
+  add ACL entry: permit 10.40.10.0/24 -> 10.40.20.0/24 tcp/443 (vlan10-https-vlan20)
+  add ACL entry: permit 10.40.40.0/24 -> 10.40.20.0/24 tcp/22 (vlan40-ssh-vlan20)
+  add ACL entry: permit 10.40.0.0/16 -> 10.40.60.0/24 udp/53 (all-dns-vlan60)
+  add ACL entry: deny 10.40.50.0/24 -> 10.40.0.0/16 any (vlan50-isolated)
+Applying ...
+  rename VLAN 10 users -> VLAN10
+    no response (ConnectionError) - retry 1 in 0.8s
+    503: unavailable - retry 2 in 1.4s
+    503: unavailable - retry 3 in 2.0s
+    no response (ConnectionError) - retry 4 in 4.0s
+    503: unavailable - retry 5 in 4.1s
+    503: unavailable - retry 6 in 4.3s
+    503: unavailable - retry 7 in 4.2s
+  rename VLAN 20 servers -> VLAN20
+  create VLAN 30 VLAN30
+    no response (ConnectionError) - retry 1 in 0.9s
+    no response (ConnectionError) - retry 2 in 1.3s
+    no response (ConnectionError) - retry 3 in 2.0s
+  create VLAN 40 VLAN40
+  create VLAN 50 VLAN50
+    503: unavailable - retry 1 in 0.7s
+    no response (ConnectionError) - retry 2 in 1.0s
+  create VLAN 60 VLAN60
+  delete VLAN 99 old-guest
+    no response (ConnectionError) - retry 1 in 0.6s
+  add ACL entry: deny 10.40.30.0/24 -> 10.40.20.0/24 any (vlan30-no-vlan20)
+    no response (ConnectionError) - retry 1 in 0.7s
+    -> entry 1 (replayed)
+  add ACL entry: permit 10.40.10.0/24 -> 10.40.20.0/24 tcp/443 (vlan10-https-vlan20)
+    no response (ConnectionError) - retry 1 in 0.8s
+    -> entry 2 (replayed)
+  add ACL entry: permit 10.40.40.0/24 -> 10.40.20.0/24 tcp/22 (vlan40-ssh-vlan20)
+    no response (ConnectionError) - retry 1 in 0.6s
+    503: unavailable - retry 2 in 1.5s
+    -> entry 3 (replayed)
+  add ACL entry: permit 10.40.0.0/16 -> 10.40.60.0/24 udp/53 (all-dns-vlan60)
+    -> entry 4
+  add ACL entry: deny 10.40.50.0/24 -> 10.40.0.0/16 any (vlan50-isolated)
+    no response (ConnectionError) - retry 1 in 0.9s
+    -> entry 5 (replayed)
+Checking ...
+    503: unavailable - retry 1 in 1.0s
+    503: unavailable - retry 2 in 1.2s
+MATCH: the API holds 7 VLANs and 5 ACL entries, as intended.
+Write requests sent: 30
+--- audit ---
+{
+  "writes": 12,
+  "items": [
+    {
+      "seq": 1,
+      "time": "04:29:36",
+      "method": "PUT",
+      "path": "/api/v1/vlans/10",
+      "status": 200,
+      "change": "set VLAN 10 VLAN10"
+    },
+    {
+      "seq": 2,
+      "time": "04:29:57",
+      "method": "PUT",
+      "path": "/api/v1/vlans/20",
+      "status": 200,
+      "change": "set VLAN 20 VLAN20"
+    },
+    {
+      "seq": 3,
+      "time": "04:29:57",
+      "method": "PUT",
+      "path": "/api/v1/vlans/30",
+      "status": 201,
+      "change": "created VLAN 30 VLAN30"
+    },
+    {
+      "seq": 4,
+      "time": "04:30:01",
+      "method": "PUT",
+      "path": "/api/v1/vlans/40",
+      "status": 201,
+      "change": "created VLAN 40 VLAN40"
+    },
+    {
+      "seq": 5,
+      "time": "04:30:02",
+      "method": "PUT",
+      "path": "/api/v1/vlans/50",
+      "status": 201,
+      "change": "created VLAN 50 VLAN50"
+    },
+    {
+      "seq": 6,
+      "time": "04:30:03",
+      "method": "PUT",
+      "path": "/api/v1/vlans/60",
+      "status": 201,
+      "change": "created VLAN 60 VLAN60"
+    },
+    {
+      "seq": 7,
+      "time": "04:30:03",
+      "method": "DELETE",
+      "path": "/api/v1/vlans/99",
+      "status": 204,
+      "change": "deleted VLAN 99"
+    },
+    {
+      "seq": 8,
+      "time": "04:30:04",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 1: deny 10.40.30.0/24 \u2192 10.40.20.0/24 any"
+    },
+    {
+      "seq": 9,
+      "time": "04:30:04",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 2: permit 10.40.10.0/24 \u2192 10.40.20.0/24 tcp/443"
+    },
+    {
+      "seq": 10,
+      "time": "04:30:05",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 3: permit 10.40.40.0/24 \u2192 10.40.20.0/24 tcp/22"
+    },
+    {
+      "seq": 11,
+      "time": "04:30:07",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 4: permit 10.40.0.0/16 \u2192 10.40.60.0/24 udp/53"
+    },
+    {
+      "seq": 12,
+      "time": "04:30:07",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 5: deny 10.40.50.0/24 \u2192 10.40.0.0/16 any"
+    }
+  ]
+}
+--- GET vlans ---
+{
+  "items": [
+    {
+      "id": 1,
+      "name": "default"
+    },
+    {
+      "id": 10,
+      "name": "VLAN10"
+    },
+    {
+      "id": 20,
+      "name": "VLAN20"
+    },
+    {
+      "id": 30,
+      "name": "VLAN30"
+    },
+    {
+      "id": 40,
+      "name": "VLAN40"
+    },
+    {
+      "id": 50,
+      "name": "VLAN50"
+    },
+    {
+      "id": 60,
+      "name": "VLAN60"
+    }
+  ],
+  "next": null
+}
+--- GET acl/entries ---
+{
+  "error": "temporarily unavailable: try again shortly"
+}
+{
+  "items": [
+    {
+      "id": 1,
+      "action": "deny",
+      "src": "10.40.30.0/24",
+      "dst": "10.40.20.0/24",
+      "protocol": "any",
+      "port": null,
+      "description": "vlan30-no-vlan20"
+    },
+    {
+      "id": 2,
+      "action": "permit",
+      "src": "10.40.10.0/24",
+      "dst": "10.40.20.0/24",
+      "protocol": "tcp",
+      "port": 443,
+      "description": "vlan10-https-vlan20"
+    },
+    {
+      "id": 3,
+      "action": "permit",
+      "src": "10.40.40.0/24",
+      "dst": "10.40.20.0/24",
+      "protocol": "tcp",
+      "port": 22,
+      "description": "vlan40-ssh-vlan20"
+    },
+    {
+      "id": 4,
+      "action": "permit",
+      "src": "10.40.0.0/16",
+      "dst": "10.40.60.0/24",
+      "protocol": "udp",
+      "port": 53,
+      "description": "all-dns-vlan60"
+    },
+    {
+      "id": 5,
+      "action": "deny",
+      "src": "10.40.50.0/24",
+      "dst": "10.40.0.0/16",
+      "protocol": "any",
+      "port": null,
+      "description": "vlan50-isolated"
+    }
+  ],
+  "next": null
+}

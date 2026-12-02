@@ -1,0 +1,21 @@
+Reading http://api:8000 ...
+  4 VLANs and 0 ACL entries on the API now
+Plan: 12 change(s)
+  rename VLAN 10 users -> VLAN10
+  rename VLAN 20 servers -> VLAN20
+  create VLAN 30 VLAN30
+  create VLAN 40 VLAN40
+  create VLAN 50 VLAN50
+  create VLAN 60 VLAN60
+  delete VLAN 99 old-guest
+  add ACL entry: deny 10.40.30.0/24 -> 10.40.20.0/24 any (vlan30-no-vlan20)
+  add ACL entry: permit 10.40.10.0/24 -> 10.40.20.0/24 tcp/443 (vlan10-https-vlan20)
+  add ACL entry: permit 10.40.40.0/24 -> 10.40.20.0/24 tcp/22 (vlan40-ssh-vlan20)
+  add ACL entry: permit 10.40.0.0/16 -> 10.40.60.0/24 udp/53 (all-dns-vlan60)
+  add ACL entry: deny 10.40.50.0/24 -> 10.40.0.0/16 any (vlan50-isolated)
+Dry run: nothing was changed.
+--- audit after the dry run ---
+{
+  "writes": 0,
+  "items": []
+}
