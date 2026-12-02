@@ -32,6 +32,45 @@ The key must be chosen once before the first attempt and reused for every retry.
 
 The devices endpoint has a `site` filter (kl-hq, pj-dc, penang or johor), which the lecture never mentioned. For example, using `?site=penang` returned only switches from Penang. The document also says the maximum `limit` is 50, that a single ACL entry only allows GET and DELETE (no PUT), and reusing an `Idempotency-Key` with a different request body results in a 422 error.
 
+
+# Week 7 assignment: make the API match your intent
+
+## 1. How does sync.py decide what to change?
+
+sync.py reads the VLANs and ACL entries from the API, compares them with intent.yaml, and creates a plan to make the API match the intended configuration.
+
+- Created : VLAN 30 is in intent.yaml but not on the API, so sync.py sends PUT /api/v1/vlans/30 to create it with the name VLAN30.
+- Renamed : VLAN 20 exists on the API as servers, but intent.yaml specifies VLAN20, so sync.py sends PUT to update its name.
+- Deleted : VLAN 99 exists on the API but not in intent.yaml, so sync.py sends DELETE /api/v1/vlans/99. VLAN 1 is never deleted.
+- ACL entry : sync.py compares all six fields (action, src, dst, protocol, port, description) using the API's defaults when a field is missing. "deny 10.40.30.0/24 -> 10.40.20.0/24 any" was not on the API, so sync.py added it using POST. An entry on the API that is not in intent.yaml is deleted. Since ACL entries do not support PUT, changing one means deleting the old entry and adding a new one.
+
+## 2. For each kind of request your script sends, why is it safe to retry — or why doesn't your script retry it?
+
+- GET : Only reads data, so repeating it does not change anything.
+- PUT : Sets the VLAN to the specified values. Sending the same request again produces the same final state.
+- DELETE : Removes the item. If the first try worked but the reply was lost, the retry returns 404, which sync.py treats as already deleted.
+- POST : Is not idempotent, so sync.py uses an Idempotency-Key. When retrying, it sends the same key and the same body, and the API replays the first answer instead of adding a second entry (a duplicate). In apply.txt, entries 1, 2, 3 and 5 were replayed, and the audit shows only 12 writes.
+- 401, 429 and 503 : In this lab, these responses are returned before the API makes any changes, so the request can be sent again after logging in or waiting.
+
+## 3. VLANs have PUT; ACL entries only have POST. How did that change your design, and how do you choose each Idempotency-Key? What would go wrong with a new key for every attempt — or the same key for every run?
+
+A VLAN's id is chosen by the client, so sync.py can use PUT /api/v1/vlans/30 to create or update it. Repeating the request produces the same result. An ACL entry's id is chosen by the server, and POST is used to create it. Repeating POST could create duplicate entries.
+
+sync.py generates a new random key (uuid4) for each ACL entry before its first attempt. Then, it reuses that key for every retry of that entry.
+
+- A new key for every retry : would be incorrect because the API would treat each retry as a new request and could create duplicates.
+- The same key on every run : would also be incorrect because the API might replay an old response instead of creating the entry again if it had been deleted. If the request body changes, the API rejects the reused key with 422.
+
+## 4. What happens if two people run sync.py with different intents at the same moment? What would the API need to make that safe?
+
+Each run reads the same state but creates a plan based on a different intent. One run renames a VLAN and the other renames it back, and each one might delete the ACL entries that the other one adds because they are not in its own intent. As a result, the API ends up with a mix of both intents, depending on which writes arrive last. The check step of one or both runs would report a MISMATCH. Running them again could cause the configuration to keep switching back and forth.
+
+The API could prevent this using a version number (ETag) for the VLAN and ACL lists with If-Match on each write. If there is a write based on an old read, the API rejects it with 412. The second run would then read the latest state again and recheck its intent before applying changes.
+
+## 5. Where are your credentials, and how did you make sure no token or password is in your repository?
+
+The username and password are stored in environment variables (LAB_USERNAME and LAB_PASSWORD), which are set using export in the client container's terminal. sync.py reads them using os.environ, so no password or token is hardcoded in the script. The token only exists in the program's memory and in a shell variable when I used curl. It is never written to a file and the evidence files do not display the token. I also used git grep to check that no token or password is in the repository. The only matches were in the lecturer's provided files (a comment in inventory.py and labapi.py) which contain the shared practice password.
+
 ## AI use
 
-(To be completed with the assignment.)
+I used ChatGPT for guidance throughout the lab. It helped me understand the API concepts, interpret HTTP status codes and understand how idempotency keys and retry mechanisms work. It also helped me review and improve my answers. I ran the commands, tested the scripts, and checked the results myself.
