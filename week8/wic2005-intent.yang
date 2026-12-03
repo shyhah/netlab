@@ -15,6 +15,10 @@ module wic2005-intent {
     "The rules for intent.yaml (Week 7): the VLANs and ACL entries the lab API
      should hold. An intent that breaks these rules never reaches a plan.";
 
+  revision 2026-12-04 {
+    description
+      "Revision 2: an optional log flag on ACL entries.";
+  }
   revision 2026-12-03 {
     description
       "Initial revision: the rules from intent.yaml's comments, plus unique
@@ -128,6 +132,12 @@ module wic2005-intent {
         default "any";
         description
           "The protocol the entry matches.";
+      }
+      leaf log {
+        type boolean;
+        default "false";
+        description
+          "Log the packets this entry matches.";
       }
       leaf port {
         when "../protocol = 'tcp' or ../protocol = 'udp'";
