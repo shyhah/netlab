@@ -1,0 +1,6 @@
+== bad-no-deny.yaml, with credentials
+INVALID: tests/bad-no-deny.yaml breaks wic2005-intent.yang - nothing was planned or sent.
+libyang err : At least one ACL entry must be a deny. (/wic2005-intent:intent)
+== bad-no-deny.yaml, without credentials
+INVALID: tests/bad-no-deny.yaml breaks wic2005-intent.yang - nothing was planned or sent.
+libyang err : At least one ACL entry must be a deny. (/wic2005-intent:intent)

@@ -1,0 +1,5 @@
+== revision 2 (new optional log leaf) against revision 1
+COMPATIBLE
+== scratch: protocol made mandatory (breaking) against revision 1
+scratch/wic2005-intent.yang:125: error: the default 'any', defined at old/wic2005-intent.yang:128 is illegally removed
+scratch/wic2005-intent.yang:132: error: the mandatory 'true' is illegally added
