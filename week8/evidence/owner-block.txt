@@ -1,0 +1,7 @@
+== 1. my intent (1940, 10.40.)
+VALID: intent.yaml matches wic2005-intent.yang
+== 2. my intent with a 10.41. address
+INVALID: /tmp/o1.yaml
+libyang err : src must be in the owner's block. (/wic2005-intent:intent/acl[description='vlan30-no-vlan20'])
+== 3. another student (0707, 10.7.)
+VALID: /tmp/o2.yaml matches wic2005-intent.yang
