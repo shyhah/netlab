@@ -1,0 +1,15 @@
+module: example-vlans
+  +--rw vlans
+  |  +--rw vlan* [id]
+  |     +--rw id              vlan-id
+  |     +--rw name            string
+  |     +--rw purpose?        enumeration
+  |     +--rw qos-priority?   uint8
+  |     +--ro member-count?   uint32
+  +--rw ports
+     +--rw port* [name]
+        +--rw name           string
+        +--rw enabled?       boolean
+        +--rw access-vlan?   -> /vlans/vlan/id
+        +--rw trunk-vlans*   vlan-id
+        +--ro oper-status?   enumeration

@@ -1,0 +1,15 @@
+== vlans-good.json
+== vlans-bad-name.json
+libyang err : Unsatisfied pattern - "Guest WiFi" does not conform to "[a-z][a-z0-9-]*". (/example-vlans:vlans/vlan[id='30']/name) (line 17)
+libyang err : Mandatory node "name" instance does not exist. (/example-vlans:vlans/vlan[id='30'])
+YANGLINT[E]: Failed to parse input data file "vlans-bad-name.json".
+== vlans-bad-port.json
+libyang err : Invalid leafref value "30" - no target instance "/vl:vlans/vl:vlan/vl:id" with the same value. (/example-vlans:ports/port[name='eth1']/access-vlan)
+YANGLINT[E]: Failed to parse input data file "vlans-bad-port.json".
+== vlans-bad-range.json
+libyang err : Unsatisfied range - value "5000" is out of the allowed range. (/example-vlans:vlans/vlan/id) (line 15)
+libyang err : List instance is missing its key "id". (/example-vlans:vlans/vlan) (line 18)
+YANGLINT[E]: Failed to parse input data file "vlans-bad-range.json".
+== vlans-bad-voice.json
+libyang err : A voice VLAN needs a qos-priority. (/example-vlans:vlans/vlan[id='20'])
+YANGLINT[E]: Failed to parse input data file "vlans-bad-voice.json".

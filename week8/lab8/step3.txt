@@ -1,0 +1,15 @@
+== 1. prefix length 33
+libyang err : Unsatisfied range - value "33" is out of the allowed range. (/ietf-interfaces:interfaces/interface[name='eth1']/ietf-ip:ipv4/address[ip='10.40.1.1']/prefix-length) (line 11)
+libyang err : Mandatory choice "subnet" data do not exist. (/ietf-interfaces:interfaces/interface[name='eth1']/ietf-ip:ipv4/address[ip='10.40.1.1'])
+YANGLINT[E]: Failed to parse input data file "/tmp/bad.json".
+== 2. type ethernet
+libyang err : Invalid identityref "iana-if-type:ethernet" value - identity not found in module "iana-if-type". (/ietf-interfaces:interfaces/interface[name='eth1']/type) (line 7)
+libyang err : Mandatory node "type" instance does not exist. (/ietf-interfaces:interfaces/interface[name='eth1'])
+YANGLINT[E]: Failed to parse input data file "/tmp/bad.json".
+== 3. address 10.40.1.300
+libyang err : Failed to convert IPv4 address "10.40.1.300". (/ietf-interfaces:interfaces/interface[name='eth1']/ietf-ip:ipv4/address/ip) (line 11)
+libyang err : List instance is missing its key "ip". (/ietf-interfaces:interfaces/interface[name='eth1']/ietf-ip:ipv4/address) (line 12)
+YANGLINT[E]: Failed to parse input data file "/tmp/bad.json".
+== 4. lo0 without a name
+libyang err : List instance is missing its key "name". (/ietf-interfaces:interfaces/interface) (line 23)
+YANGLINT[E]: Failed to parse input data file "/tmp/bad.json".

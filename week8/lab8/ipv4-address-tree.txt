@@ -1,0 +1,13 @@
+module: ietf-interfaces
+  +--rw interfaces
+     +--rw interface* [name]
+        +--rw ip:ipv4!
+           +--rw ip:address* [ip]
+              +--rw ip:ip                     inet:ipv4-address-no-zone
+              +--rw (ip:subnet)
+              |  +--:(ip:prefix-length)
+              |  |  +--rw ip:prefix-length?   uint8
+              |  +--:(ip:netmask)
+              |     +--rw ip:netmask?         yang:dotted-quad {ipv4-non-contiguous-netmasks}?
+              +--ro ip:origin?                ip-address-origin
+

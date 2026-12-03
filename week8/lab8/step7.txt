@@ -1,0 +1,7 @@
+COMPATIBLE
+== 1. passphrase mandatory
+== 2. hidden removed
+== 3. passphrase 12 to 63
+COMPATIBLE
+1: /tmp/b1/example-wifi.yang:63: error: the mandatory 'true' is illegally added
+2: /tmp/b2/example-wifi.yang:25: error: the leaf 'hidden', defined at old/example-wifi.yang:70 is illegally removed
