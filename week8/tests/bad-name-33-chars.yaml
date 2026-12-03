@@ -1,0 +1,21 @@
+# intent.yaml: what the lab API should hold. sync.py makes it so.
+# The rules are in wic2005-intent.yang, and validate.py checks this file against them
+# before sync.py plans anything. Anything on the API that isn't here is removed (except VLAN 1).
+# Each VLAN's subnet uses its number: VLAN 30 is 10.40.30.0/24.
+
+student_id_last4: "1940"
+
+vlans:
+  - {id: 10, name: VLAN10}
+  - {id: 20, name: VLAN20}
+  - {id: 30, name: VLAN30}
+  - {id: 40, name: VLAN40}
+  - {id: 50, name: VLAN50}
+  - {id: 60, name: abcdefghijklmnopqrstuvwxyz0123456}
+
+acl:
+  - {action: deny, src: 10.40.30.0/24, dst: 10.40.20.0/24, protocol: any, description: vlan30-no-vlan20}
+  - {action: permit, src: 10.40.10.0/24, dst: 10.40.20.0/24, protocol: tcp, port: 443, description: vlan10-https-vlan20}
+  - {action: permit, src: 10.40.40.0/24, dst: 10.40.20.0/24, protocol: tcp, port: 22, description: vlan40-ssh-vlan20}
+  - {action: permit, src: 10.40.0.0/16, dst: 10.40.60.0/24, protocol: udp, port: 53, description: all-dns-vlan60}
+  - {action: deny, src: 10.40.50.0/24, dst: 10.40.0.0/16, protocol: any, description: vlan50-isolated}
